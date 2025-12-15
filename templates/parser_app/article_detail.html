@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ article.title }}</h1>
+    <p class="muted">
+        Источник:
+        <a href="{{ article.url }}" target="_blank" rel="noopener">{{ article.source }}</a><br>
+        Задача: {{ article.task.name }}<br>
+        {% if article.posted_at %}Опубликовано: {{ article.posted_at|date:"d.m.Y H:i" }}<br>{% endif %}
+        Добавлено: {{ article.created_at|date:"d.m.Y H:i" }}
+    </p>
+    <p>
+        <a href="{{ article.url }}" target="_blank" rel="noopener">
+            Читать на сайте источника
+        </a>
+    </p>
+    <p>
+        <a href="{% url 'parser_app:article_list' %}">← Назад к списку</a>
+    </p>
+</article>
+{% endblock %}

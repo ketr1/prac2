@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Парсер новостей{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+        body { padding: 2rem; }
+        header { margin-bottom: 2rem; }
+        .article-card { margin-bottom: 1.5rem; }
+        .muted { color: #6c757d; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <ul>
+            <li><strong>Parser App</strong></li>
+        </ul>
+        <ul>
+            <li><a href="{% url 'parser_app:article_list' %}">Главная</a></li>
+            <li><a href="/admin/">Админка</a></li>
+            <li><a href="/api/articles/">API</a></li>
+        </ul>
+    </nav>
+</header>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Последние новости{% endblock %}
+
+{% block content %}
+<h1>Последние собранные новости</h1>
+{% if articles %}
+    <p class="muted">Показаны последние 10 записей.</p>
+    <section>
+        {% for article in articles %}
+            <article class="article-card">
+                <h3>
+                    <a href="{% url 'parser_app:article_detail' article.pk %}">
+                        {{ article.title }}
+                    </a>
+                </h3>
+                <p class="muted">
+                    Источник:
+                    <a href="{{ article.url }}" target="_blank" rel="noopener">
+                        {{ article.source }}
+                    </a>
+                    {% if article.posted_at %} · {{ article.posted_at|date:"d.m.Y H:i" }}{% endif %}
+                </p>
+            </article>
+        {% endfor %}
+    </section>
+{% else %}
+    <p>Данные пока не собраны. Создайте задачу парсинга и запустите её.</p>
+{% endif %}
+{% endblock %}
